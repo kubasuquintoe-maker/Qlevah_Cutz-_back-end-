@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-void: #050505;
+    --bg-surface: #0A0A0F;
+    --bg-elevated: #12121A;
+    --bg-glass: rgba(255,255,255,0.03);
+    --accent-gold: #C8A45C;
+    --accent-gold-dim: rgba(200,164,92,0.15);
+    --accent-red: #C84040;
+    --accent-red-glow: rgba(200,64,64,0.3);
+    --accent-blue: #4A90D9;
+    --accent-blue-dim: rgba(74,144,217,0.15);
+    --text-primary: #F0F0F0;
+    --text-secondary: rgba(240,240,240,0.6);
+    --text-muted: rgba(240,240,240,0.35);
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-focus: rgba(200,164,92,0.4);
+
+    --background: 0 0% 2%;
+    --foreground: 0 0% 94%;
+    --card: 240 10% 4%;
+    --card-foreground: 0 0% 94%;
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 40 45% 56%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 40 45% 56%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(200, 164, 92, 0.3);
+    box-shadow: 0 0 20px rgba(200, 164, 92, 0.1);
+  }
+
+  .btn-gold {
+    background: var(--accent-gold);
+    color: #0A0A0A;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    padding: 10px 24px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-gold:hover {
+    background: #D4B76A;
+    transform: scale(1.02);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.15);
+    color: var(--text-primary);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .status-badge.approved {
+    background: rgba(72, 187, 120, 0.15);
+    color: #48BB78;
+    border: 1px solid rgba(72,187,120,0.3);
+  }
+
+  .status-badge.pending {
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold);
+    border: 1px solid rgba(200,164,92,0.3);
+  }
+
+  .status-badge.rejected {
+    background: var(--accent-red-glow);
+    color: var(--accent-red);
+    border: 1px solid rgba(200,64,64,0.3);
+  }
+
+  .status-badge.new {
+    background: var(--accent-gold-dim);
+    color: var(--accent-gold);
+    border: 1px solid rgba(200,164,92,0.3);
+  }
+
+  .status-badge.under-review {
+    background: var(--accent-blue-dim);
+    color: var(--accent-blue);
+    border: 1px solid rgba(74,144,217,0.3);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 30px rgba(200, 164, 92, 0.15);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #C8A45C 0%, #E8C880 50%, #C8A45C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, var(--bg-surface) 0%, rgba(255,255,255,0.05) 50%, var(--bg-surface) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .input-dark {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    transition: border-color 0.2s ease;
+    width: 100%;
+  }
+
+  .input-dark:focus {
+    outline: none;
+    border-color: rgba(200, 164, 92, 0.5);
+  }
+
+  .input-dark::placeholder {
+    color: var(--text-muted);
+  }
+}
